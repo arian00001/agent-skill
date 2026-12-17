@@ -34,9 +34,12 @@
 | Capability | Status | Evidence |
 |---|---|---|
 | Project test/lint/typecheck/build scripts | IMPLEMENTED | project runner executes declared package scripts, honoring npm/pnpm/yarn/bun lockfiles |
-| Java Maven / Gradle tests | PARTIAL | wrapper-first command detection; JDK and build tool availability depend on host |
-| Python pytest / unittest | PARTIAL | manifest detection and test command selection; Python environment and dependencies depend on host |
-| Shell / Windows batch checks | PARTIAL | Bash syntax can be checked explicitly; batch requires Windows `cmd.exe` |
+| One-command project verification | IMPLEMENTED | `node cli.mjs verify` and `npm run verify:project`; constrained to configured workspace |
+| Java Maven / Gradle tests | PARTIAL | wrapper-first test commands; JDK and build tool availability depend on host |
+| Python pytest / unittest / syntax | PARTIAL | local virtual environment preference and syntax-only fallback; dependencies depend on host |
+| TypeScript type checking | PARTIAL | `tsc --noEmit` for `tsconfig.json`; compiler and project config required |
+| JavaScript / Bash syntax | IMPLEMENTED | Node parser and `bash -n` run without executing source scripts |
+| Windows batch checks | PARTIAL | detected and reported; reviewed project commands must run on Windows `cmd.exe` |
 | Flutter / Rust tests | PARTIAL | command detection; host SDK/toolchain required |
 | Automatic repair and retest | IMPLEMENTED | bounded debugger cycles followed by fresh verification |
 | API and browser E2E helpers | IMPLEMENTED | `testing/runner.mjs`; live browser requires Chrome |

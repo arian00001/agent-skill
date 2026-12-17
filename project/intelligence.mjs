@@ -21,8 +21,8 @@ export function analyzeProject(request = '', cwd = process.cwd()) {
   };
   scan(cwd);
   const detectedLanguages = [];
-  if (has('pom.xml') || has('build.gradle') || has('build.gradle.kts') || has('gradlew') || has('mvnw') || has('src/main/java')) detectedLanguages.push('java');
-  if (has('pyproject.toml') || has('requirements.txt') || has('setup.py') || has('manage.py') || has('pytest.ini')) detectedLanguages.push('python');
+  if (has('pom.xml') || has('build.gradle') || has('build.gradle.kts') || has('gradlew') || has('mvnw') || has('src/main/java') || projectFiles.some((f) => /\.java$/.test(f))) detectedLanguages.push('java');
+  if (has('pyproject.toml') || has('requirements.txt') || has('setup.py') || has('manage.py') || has('pytest.ini') || projectFiles.some((f) => /\.py$/.test(f))) detectedLanguages.push('python');
   if (has('tsconfig.json') || projectFiles.some((f) => /\.tsx?$/.test(f))) detectedLanguages.push('typescript');
   if (has('package.json') || projectFiles.some((f) => /\.(?:js|mjs|cjs|jsx)$/.test(f))) detectedLanguages.push('javascript');
   if (has('Makefile') || projectFiles.some((f) => /\.(?:sh|bash)$/.test(f))) detectedLanguages.push('shell');

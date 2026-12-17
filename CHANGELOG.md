@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.7.0
+
+- Added `node cli.mjs verify` and `npm run verify:project` to run the detected gates inside the configured workspace; added Unix shell and Windows batch launchers.
+- Added automatic Maven/Gradle, Python, TypeScript and package-manager-aware JavaScript checks, plus safe JavaScript/Python/Bash syntax checks where project test gates are absent.
+- Verification now reports unsupported Windows batch and Java/TypeScript projects without suitable build metadata instead of silently passing them.
+- Added local Python virtual-environment selection, declared package-manager precedence and Windows command-wrapper handling.
+
 ## 2.6.0
 
 - Expanded project intelligence and app-development guidance for Java, Python, JavaScript, TypeScript, shell and Windows batch while preserving explicit and existing stacks.

@@ -1,4 +1,4 @@
-# ONE PIECE ULTIMATE v2.6.0
+# ONE PIECE ULTIMATE v2.7.0
 
 A modular AI engineering runtime with award-level web design intelligence, platform-aware web/mobile/desktop app development, bounded self-repair, real provider adapters, bounded multi-agent orchestration,
 a persistent developer terminal, an optional Chrome DevTools Protocol browser, a workspace file jail,
@@ -62,6 +62,8 @@ absence does not block ordinary tasks.
 | Command | Purpose |
 |---|---|
 | `node cli.mjs doctor` | Check Node, shell, browser availability, skills and providers |
+| `node cli.mjs verify` | Run detected project tests, type checks and safe source syntax checks in `workspace/` |
+| `npm run verify:project -- path/to/project` | Verify a project subdirectory inside `workspace/` |
 | `node cli.mjs providers` | Show provider adapters and capabilities |
 | `node cli.mjs agents` | List specialist agent contracts |
 | `node cli.mjs skills` | Discover and validate skills |
@@ -102,7 +104,7 @@ The project analyzer preserves an existing framework and honors an explicit user
 
 ### Java and other language projects
 
-The runtime remains JavaScript, while project work can use the repository's actual toolchain: Java (Maven/Gradle), Python, JavaScript, TypeScript, shell and Windows batch. Project analysis detects common manifests and returns language-specific verification guidance. The test runner executes declared package scripts and recognized Maven, Gradle and Python test gates, alongside existing Flutter and Rust support. Shell syntax can be checked safely with `bash -n`; batch execution is only verifiable under Windows `cmd.exe`. Toolchains are not bundled: unavailable compilers or operating systems are reported as unverified. See [Multi-language workflow](docs/MULTI-LANGUAGE.md) for conventions and reporting details.
+The runtime remains JavaScript, while project work can use the repository's actual toolchain: Java (Maven/Gradle), Python, JavaScript, TypeScript, shell and Windows batch. Project analysis detects common manifests and returns language-specific verification guidance. `node cli.mjs verify` runs declared package scripts and recognized Maven, Gradle and Python test gates, TypeScript `tsc --noEmit`, plus safe JavaScript/Python/Bash syntax checks, alongside existing Flutter and Rust support. Native shell and batch launchers are in `tools/verify.sh` and `tools/verify.bat`. Batch files are reported for manual review and are never auto-executed. Toolchains are not bundled: unavailable compilers or operating systems are reported as unverified. See [Multi-language workflow](docs/MULTI-LANGUAGE.md) for conventions and reporting details.
 
 ## Self-test and bounded repair
 

@@ -6,6 +6,7 @@
  *   node cli.mjs providers              adapters, capability, availability
  *   node cli.mjs run "<request>"        the five-phase workflow
  *   node cli.mjs plan "<request>"       plan only, nothing executed
+ *   node cli.mjs verify [workspace/path] run detected Java, Python, JS/TS and shell gates
  *   node cli.mjs agents                 the thirteen role contracts
  *   node cli.mjs skills                 registry + validation
  *   node cli.mjs connectors             connector status
@@ -27,6 +28,7 @@ import { ProjectMemory } from "./memory/store.mjs";
 import { SkillRegistry } from "./skills/registry.mjs";
 import { ConnectorRunner } from "./connectors/runner.mjs";
 import { TestRunner } from "./testing/runner.mjs";
+import { analyzeProject } from "./project/intelligence.mjs";
 import { buildTools } from "./tools.mjs";
 import { buildDashboard } from "./dashboard/build.mjs";
 import { publishProject } from "./release/publish.mjs";
@@ -96,6 +98,24 @@ if (cmd === "skills") {
   for (const s of skills.list()) console.log(`  ${s.id.padEnd(23)}${s.version.padEnd(10)}${(s.capabilities || []).join(",")}`);
   console.log(`\n  validation: ${v.ok ? "ok" : v.problems.map((p) => `${p.skill}: ${p.problem}`).join("; ")}\n`);
   process.exit(v.ok ? 0 : 1);
+}
+
+if (cmd === "verify") {
+  let target;
+  try { target = argv[1] ? sandbox.resolve(argv[1]) : sandbox.root; }
+  catch (error) { console.error(`  invalid workspace path: ${error.message}`); process.exit(2); }
+  const analysis = analyzeProject("", target);
+  const result = await new TestRunner({ cwd: target }).project();
+  console.log(`\n  project: ${target}`);
+  console.log(`  languages: ${analysis.detected_languages.join(", ") || "not detected"}`);
+  for (const gate of result.gates || []) {
+    console.log(`  ${gate.ok ? "PASS" : "FAIL"}  ${gate.gate}: ${gate.command} -> exit ${gate.exit_code} (${gate.ms}ms)`);
+    if (!gate.ok && gate.stderr) console.log(`        ${gate.stderr.trim().split(/\r?\n/).slice(-3).join("\n        ")}`);
+  }
+  for (const item of result.unsupported || []) console.log(`  SKIP  ${item.language}: ${item.reason}`);
+  if (result.reason) console.log(`  note: ${result.reason}`);
+  console.log(`  result: ${result.ok ? "passed" : "failed / incomplete"} (exit ${result.exit_code})\n`);
+  process.exit(result.exit_code);
 }
 
 if (cmd === "connectors") {
@@ -185,5 +205,5 @@ if (cmd === "run" || cmd === "plan") {
   process.exit(cmd === "plan" || runOk ? 0 : 1);
 }
 
-console.log("  unknown command. try: doctor | providers | run | plan | agents | skills | connectors | memory | dashboard | trace | publish");
+console.log("  unknown command. try: doctor | providers | run | plan | verify | agents | skills | connectors | memory | dashboard | trace | publish");
 process.exit(2);

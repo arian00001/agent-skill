@@ -20,7 +20,9 @@ ONE PIECE can work in existing Java, Python, JavaScript, TypeScript, shell and W
 | Shell | `*.sh`, `*.bash`, `Makefile` | `bash -n path/to/script.sh`; ShellCheck when installed | Syntax checks do not run the script. Quote variable expansions and handle errors and signals deliberately. |
 | Windows batch | `*.bat`, `*.cmd` | Windows `cmd.exe` in a Windows environment | Batch execution cannot be verified on Linux/Android; report it as unavailable, not passed. |
 
-The project test runner finds declared JavaScript package scripts and known Maven, Gradle, Flutter, Rust and Python project manifests. It runs detected gates sequentially, stops at the first failure and returns the actual exit code. A project with multiple detected toolchains receives multiple gates. Shell syntax checks can be run explicitly with Bash; batch files are never silently treated as tested on a non-Windows host.
+Run `node cli.mjs verify` (or `npm run verify:project`) to inspect the configured workspace. Pass a relative workspace subdirectory to target a nested project. `tools/verify.sh` and `tools/verify.bat` are native launchers for Unix-like shells and Windows command prompt.
+
+The project test runner finds declared JavaScript package scripts and known Maven, Gradle, Flutter, Rust and Python project manifests. It honors `packageManager` and lockfiles, uses local Python virtual environments when present, type-checks TypeScript through `tsc --noEmit` when a `tsconfig.json` exists, and syntax-checks standalone JavaScript, Python and Bash sources when no stronger project gate covers them. It stops at the first failing command and returns the real exit code. Java without Maven/Gradle metadata and TypeScript without a project typecheck are reported as incomplete. Batch files are never silently treated as tested; a reviewed package-defined command must run them on Windows.
 
 ## Delivery report
 
