@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10141d">
+    <title>Polyglot text lab</title>
+    <style>
+      :root { color-scheme: dark; font: 16px/1.55 system-ui, sans-serif; background: #10141d; color: #f0f3fa; }
+      body { max-width: 760px; margin: 0 auto; padding: 12vh 24px; }
+      main { padding: 32px; border: 1px solid #394255; border-radius: 18px; background: #191f2b; }
+      textarea { box-sizing: border-box; width: 100%; min-height: 130px; padding: 14px; border: 1px solid #566178; border-radius: 10px; background: #0e131c; color: inherit; font: inherit; }
+      button, select { margin-top: 14px; padding: 10px 14px; border: 1px solid #7186ad; border-radius: 9px; background: #253451; color: inherit; font: inherit; }
+      output { display: block; min-height: 2em; margin-top: 20px; overflow-wrap: anywhere; }
+      .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    </style>
+    <script type="module" src="/main.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Polyglot text lab</h1>
+      <p>TypeScript UI → JavaScript gateway → Java or Python worker.</p>
+      <label for="text">Text to normalize</label>
+      <textarea id="text" maxlength="2000">  Hello   from   ONE PIECE!  </textarea>
+      <div class="row">
+        <label for="worker">Worker</label>
+        <select id="worker"><option value="python">Python</option><option value="java">Java</option></select>
+        <button id="submit" type="button">Normalize text</button>
+      </div>
+      <output id="result" aria-live="polite">Ready.</output>
+    </main>
+  </body>
+</html>

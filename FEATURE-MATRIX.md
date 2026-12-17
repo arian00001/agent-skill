@@ -21,7 +21,7 @@
 | Award-level art direction / anti-generic guidance | IMPLEMENTED | `skills/award-web-design`, design brief tests |
 | Next.js / React + Vite selection | IMPLEMENTED | explicit choice honored, existing project detected, new-project heuristics tested |
 | Mobile / desktop app planning | IMPLEMENTED | `app-development` skill and `app_developer` role |
-| Java / Python / JavaScript / TypeScript / shell / batch project guidance | IMPLEMENTED | language-aware project analysis, app-development guidance and polyglot engineer role; native toolchains remain host-provided |
+| Java / Python / JavaScript / TypeScript / shell / batch example | IMPLEMENTED | `examples/polyglot-starter` has a TS UI, JS gateway, Java/Python workers, and native launchers; toolchains remain host-provided |
 | Expo / React Native and Tauri defaults | IMPLEMENTED | project intelligence rules; actual builds depend on host SDKs |
 | Flutter / Electron explicit choices | PARTIAL | selection guidance; no bundled native starter templates |
 | Framework starter templates | PARTIAL | agents generate files in workspace; no complete curated starter-kit library |

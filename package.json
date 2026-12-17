@@ -1,6 +1,6 @@
 {
   "name": "one-piece-ultimate",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "description": "Autonomous AI engineering platform with bounded self-repair, platform-aware app development, responsive QA and approval-gated publishing.",
   "type": "module",
   "engines": {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.8.0
+
+- Added an integrated polyglot starter: TypeScript browser UI, JavaScript HTTP gateway, interchangeable Java and Python workers, plus POSIX shell and Windows batch launchers.
+- The demo uses a bounded localhost API and a shared JSON contract so each language has a real, runnable role rather than appearing only in documentation.
+- App-development guidance now points to the starter as an adaptable reference for new multi-language demo requests.
+
 ## 2.7.0
 
 - Added `node cli.mjs verify` and `npm run verify:project` to run the detected gates inside the configured workspace; added Unix shell and Windows batch launchers.

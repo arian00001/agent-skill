@@ -1,0 +1,12 @@
+{
+  "name": "one-piece-polyglot-starter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p client/tsconfig.json",
+    "start": "node gateway/server.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

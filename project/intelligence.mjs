@@ -13,7 +13,7 @@ export function analyzeProject(request = '', cwd = process.cwd()) {
     if (depth > 4) return;
     let entries = []; try { entries = readdirSync(dir, { withFileTypes: true }); } catch { return; }
     for (const entry of entries) {
-      if ([".git", "node_modules", "vendor", "target", "build", "dist", ".venv"].includes(entry.name)) continue;
+      if ([".git", "node_modules", "vendor", "target", "build", "dist", ".venv", "examples"].includes(entry.name)) continue;
       const path = join(dir, entry.name);
       if (entry.isDirectory()) scan(path, depth + 1);
       else projectFiles.push(entry.name);

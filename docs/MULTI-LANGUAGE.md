@@ -24,6 +24,10 @@ Run `node cli.mjs verify` (or `npm run verify:project`) to inspect the configure
 
 The project test runner finds declared JavaScript package scripts and known Maven, Gradle, Flutter, Rust and Python project manifests. It honors `packageManager` and lockfiles, uses local Python virtual environments when present, type-checks TypeScript through `tsc --noEmit` when a `tsconfig.json` exists, and syntax-checks standalone JavaScript, Python and Bash sources when no stronger project gate covers them. It stops at the first failing command and returns the real exit code. Java without Maven/Gradle metadata and TypeScript without a project typecheck are reported as incomplete. Batch files are never silently treated as tested; a reviewed package-defined command must run them on Windows.
 
+## Integrated example
+
+`examples/polyglot-starter/` demonstrates a small app where each language does useful work: TypeScript provides the typed browser interface, JavaScript routes HTTP requests, Java and Python implement the same interchangeable worker contract, and shell/batch scripts build and launch the app on their native platforms. The Java and Python workers use only their standard libraries. The TypeScript compiler is a dev dependency of the example. Start it with `./run.sh python` / `./run.sh java` or `run.bat python` / `run.bat java`.
+
 ## Delivery report
 
 For each change, report:
