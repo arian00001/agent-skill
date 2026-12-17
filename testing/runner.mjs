@@ -42,7 +42,7 @@ export class TestRunner {
     const pythonCandidates = process.platform === "win32" ? [".venv/Scripts/python.exe", "venv/Scripts/python.exe"] : [".venv/bin/python", "venv/bin/python", "env/bin/python"];
     const pythonCmd = pythonCandidates.find((candidate) => existsSync(join(this.cwd, candidate))) || (process.platform === "win32" ? "py" : "python");
     const pythonPrefix = pythonCmd === "py" ? ["-3"] : [];
-    const ignoredDirs = new Set([".git", "node_modules", "vendor", "target", "build", "dist", ".venv", "venv", "coverage", ".next"]);
+    const ignoredDirs = new Set([".git", "node_modules", "vendor", "target", "build", "dist", ".venv", "venv", "coverage", ".next", "examples"]);
     const files = [];
     const walk = (dir, depth = 0) => {
       if (depth > 5) return;
