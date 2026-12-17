@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.6.0
+
+- Expanded project intelligence and app-development guidance for Java, Python, JavaScript, TypeScript, shell and Windows batch while preserving explicit and existing stacks.
+- Added polyglot engineer role and detailed language-specific build, test, security and delivery guidance.
+- Project verification now honors npm, pnpm, yarn and bun lockfiles, and detects Maven, Gradle and Python test gates alongside existing package, Flutter and Rust checks.
+- Windows batch execution is reported as platform-dependent; unknown shell scripts are syntax-checked without being run.
+
 ## 2.5.0
 
 - Added project type and framework intelligence: honors explicit framework choices, preserves existing stacks, and selects Next.js or React + Vite for new web projects based on requirements.

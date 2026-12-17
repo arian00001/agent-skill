@@ -21,6 +21,7 @@
 | Award-level art direction / anti-generic guidance | IMPLEMENTED | `skills/award-web-design`, design brief tests |
 | Next.js / React + Vite selection | IMPLEMENTED | explicit choice honored, existing project detected, new-project heuristics tested |
 | Mobile / desktop app planning | IMPLEMENTED | `app-development` skill and `app_developer` role |
+| Java / Python / JavaScript / TypeScript / shell / batch project guidance | IMPLEMENTED | language-aware project analysis, app-development guidance and polyglot engineer role; native toolchains remain host-provided |
 | Expo / React Native and Tauri defaults | IMPLEMENTED | project intelligence rules; actual builds depend on host SDKs |
 | Flutter / Electron explicit choices | PARTIAL | selection guidance; no bundled native starter templates |
 | Framework starter templates | PARTIAL | agents generate files in workspace; no complete curated starter-kit library |
@@ -32,7 +33,10 @@
 
 | Capability | Status | Evidence |
 |---|---|---|
-| Project test/lint/typecheck/build scripts | IMPLEMENTED | project runner executes detected package scripts in order |
+| Project test/lint/typecheck/build scripts | IMPLEMENTED | project runner executes declared package scripts, honoring npm/pnpm/yarn/bun lockfiles |
+| Java Maven / Gradle tests | PARTIAL | wrapper-first command detection; JDK and build tool availability depend on host |
+| Python pytest / unittest | PARTIAL | manifest detection and test command selection; Python environment and dependencies depend on host |
+| Shell / Windows batch checks | PARTIAL | Bash syntax can be checked explicitly; batch requires Windows `cmd.exe` |
 | Flutter / Rust tests | PARTIAL | command detection; host SDK/toolchain required |
 | Automatic repair and retest | IMPLEMENTED | bounded debugger cycles followed by fresh verification |
 | API and browser E2E helpers | IMPLEMENTED | `testing/runner.mjs`; live browser requires Chrome |

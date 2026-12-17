@@ -1,4 +1,4 @@
-# ONE PIECE ULTIMATE v2.5.0
+# ONE PIECE ULTIMATE v2.6.0
 
 A modular AI engineering runtime with award-level web design intelligence, platform-aware web/mobile/desktop app development, bounded self-repair, real provider adapters, bounded multi-agent orchestration,
 a persistent developer terminal, an optional Chrome DevTools Protocol browser, a workspace file jail,
@@ -99,6 +99,10 @@ Pass `--approve` only after reviewing the requested external action. GitHub push
 ## Framework and app selection
 
 The project analyzer preserves an existing framework and honors an explicit user choice. For new web projects it selects Next.js when server rendering, SEO or full-stack routing is central; otherwise it selects React + Vite for focused client-side apps. New mobile app requests default to Expo + React Native; desktop app requests default to Tauri. Flutter, Electron and other explicit stacks are respected when requested. The agent must create an actual platform project and report SDK/build limitations instead of calling a responsive website a native app.
+
+### Java and other language projects
+
+The runtime remains JavaScript, while project work can use the repository's actual toolchain: Java (Maven/Gradle), Python, JavaScript, TypeScript, shell and Windows batch. Project analysis detects common manifests and returns language-specific verification guidance. The test runner executes declared package scripts and recognized Maven, Gradle and Python test gates, alongside existing Flutter and Rust support. Shell syntax can be checked safely with `bash -n`; batch execution is only verifiable under Windows `cmd.exe`. Toolchains are not bundled: unavailable compilers or operating systems are reported as unverified. See [Multi-language workflow](docs/MULTI-LANGUAGE.md) for conventions and reporting details.
 
 ## Self-test and bounded repair
 

@@ -30,27 +30,64 @@ export class TestRunner {
   unit() { return run("node", ["--test", "--test-force-exit"], { cwd: this.cwd }); }
 
   async project() {
-    const { existsSync, readFileSync } = await import("node:fs");
+    const { existsSync, readFileSync, readdirSync } = await import("node:fs");
     const { join } = await import("node:path");
     const pkgFile = join(this.cwd, "package.json");
+    const jobs = [];
     if (existsSync(pkgFile)) {
       let pkg = {}; try { pkg = JSON.parse(readFileSync(pkgFile, "utf8")); } catch (e) { return { ok: false, exit_code: 1, command: "read package.json", stderr: String(e.message), gates: [] }; }
       const scripts = pkg.scripts || {};
-      const gates = ["test", "lint", "typecheck", "build"].filter((name) => scripts[name]);
-      if (!gates.length) return { ok: false, exit_code: 2, command: "project gates", reason: "package.json has no test, lint, typecheck or build scripts", gates: [] };
-      const results = [];
-      for (const name of gates) {
-        const r = await run("npm", ["run", name], { cwd: this.cwd, timeout: 180000 });
-        results.push({ gate: name, ...r });
-        if (!r.ok) break;
-      }
-      return { ok: results.length === gates.length && results.every((x) => x.ok), exit_code: results.at(-1)?.exit_code ?? 1, command: gates.map((x) => `npm run ${x}`).join(" && "), gates: results, stdout: results.map((x) => x.stdout).join("\n").slice(-6000), stderr: results.map((x) => x.stderr).join("\n").slice(-4000) };
+      const lock = ["pnpm-lock.yaml", "yarn.lock", "bun.lockb", "bun.lock"].find((name) => existsSync(join(this.cwd, name)));
+      const manager = lock?.startsWith("pnpm") ? "pnpm" : lock?.startsWith("yarn") ? "yarn" : lock?.startsWith("bun") ? "bun" : "npm";
+      for (const name of ["test", "lint", "typecheck", "build"]) if (scripts[name]) jobs.push({ gate: name, cmd: manager, args: manager === "yarn" ? [name] : ["run", name], timeout: 180000 });
     }
-    if (existsSync(join(this.cwd, "pubspec.yaml"))) return run("flutter", ["test"], { cwd: this.cwd, timeout: 180000 });
-    if (existsSync(join(this.cwd, "Cargo.toml"))) return run("cargo", ["test"], { cwd: this.cwd, timeout: 180000 });
-    if (existsSync(join(this.cwd, "src-tauri", "Cargo.toml"))) return run("cargo", ["test", "--manifest-path", "src-tauri/Cargo.toml"], { cwd: this.cwd, timeout: 180000 });
-    if (existsSync(join(this.cwd, "gradlew"))) return run("./gradlew", ["test"], { cwd: this.cwd, timeout: 240000 });
-    return { ok: false, exit_code: 2, command: "project gates", reason: "No supported project manifest or test/build command was found." };
+    if (existsSync(join(this.cwd, "pubspec.yaml"))) jobs.push({ gate: "flutter test", cmd: "flutter", args: ["test"], timeout: 240000 });
+    if (existsSync(join(this.cwd, "Cargo.toml"))) jobs.push({ gate: "cargo test", cmd: "cargo", args: ["test"], timeout: 240000 });
+    if (existsSync(join(this.cwd, "src-tauri", "Cargo.toml"))) jobs.push({ gate: "tauri cargo test", cmd: "cargo", args: ["test", "--manifest-path", "src-tauri/Cargo.toml"], timeout: 240000 });
+    if (existsSync(join(this.cwd, "gradlew"))) jobs.push({ gate: "Gradle tests", cmd: process.platform === "win32" ? "gradlew.bat" : "./gradlew", args: ["test"], timeout: 300000 });
+    else if (existsSync(join(this.cwd, "build.gradle")) || existsSync(join(this.cwd, "build.gradle.kts"))) jobs.push({ gate: "Gradle tests", cmd: "gradle", args: ["test"], timeout: 300000 });
+    if (existsSync(join(this.cwd, "mvnw"))) jobs.push({ gate: "Maven tests", cmd: process.platform === "win32" ? "mvnw.cmd" : "./mvnw", args: ["test"], timeout: 300000 });
+    else if (existsSync(join(this.cwd, "pom.xml"))) jobs.push({ gate: "Maven tests", cmd: "mvn", args: ["test"], timeout: 300000 });
+    if (["pyproject.toml", "pytest.ini", "setup.py", "requirements.txt"].some((name) => existsSync(join(this.cwd, name)))) {
+      const pythonConfig = ["pyproject.toml", "requirements.txt"].filter((name) => existsSync(join(this.cwd, name))).map((name) => readFileSync(join(this.cwd, name), "utf8")).join("\n");
+      const pytestConfigured = existsSync(join(this.cwd, "pytest.ini")) || /pytest/i.test(pythonConfig);
+      jobs.push({ gate: pytestConfigured ? "Python pytest" : "Python unittest", cmd: "python", args: pytestConfigured ? ["-m", "pytest", "-q"] : ["-m", "unittest", "discover"], timeout: 240000 });
+    }
+    const shellFiles = [];
+    const walk = (dir, depth = 0) => {
+      if (depth > 4) return;
+      let entries = []; try { entries = readdirSync(dir, { withFileTypes: true }); } catch { return; }
+      for (const entry of entries) {
+        if ([".git", "node_modules", "vendor", "target", "build", "dist", ".venv"].includes(entry.name)) continue;
+        const path = join(dir, entry.name);
+        if (entry.isDirectory()) walk(path, depth + 1);
+        else if (/\.(?:sh|bash)$/.test(entry.name)) shellFiles.push(path);
+      }
+    };
+    walk(this.cwd);
+    for (const file of shellFiles) jobs.push({ gate: `Bash syntax: ${file.slice(this.cwd.length + 1)}`, cmd: "bash", args: ["-n", file], timeout: 30000 });
+    const batchFiles = [];
+    const findBatch = (dir, depth = 0) => {
+      if (depth > 4) return;
+      let entries = []; try { entries = readdirSync(dir, { withFileTypes: true }); } catch { return; }
+      for (const entry of entries) {
+        if ([".git", "node_modules", "vendor", "target", "build", "dist", ".venv"].includes(entry.name)) continue;
+        const path = join(dir, entry.name);
+        if (entry.isDirectory()) findBatch(path, depth + 1);
+        else if (/\.(?:bat|cmd)$/i.test(entry.name)) batchFiles.push(path.slice(this.cwd.length + 1));
+      }
+    };
+    findBatch(this.cwd);
+    const unsupported = batchFiles.length && process.platform !== "win32" ? [{ language: "batch", available: false, files: batchFiles, reason: "Windows cmd.exe is unavailable on this host; no batch file was executed." }] : [];
+    if (!jobs.length) return { ok: false, exit_code: 2, command: "project gates", reason: "No supported project manifest or declared test/build command was found.", gates: [], unsupported };
+    const results = [];
+    for (const job of jobs) {
+      const r = await run(job.cmd, job.args, { cwd: this.cwd, timeout: job.timeout });
+      results.push({ gate: job.gate, ...r });
+      if (!r.ok) break;
+    }
+    const ok = results.length === jobs.length && results.every((x) => x.ok);
+    return { ok, exit_code: results.at(-1)?.exit_code ?? 1, command: jobs.map((x) => [x.cmd, ...x.args].join(" ")).join(" && "), gates: results, detected_gates: jobs.map((x) => x.gate), unsupported, stdout: results.map((x) => x.stdout).join("\n").slice(-6000), stderr: results.map((x) => x.stderr).join("\n").slice(-4000) };
   }
   command(cmd) { const [c, ...a] = cmd.split(" "); return run(c, a, { cwd: this.cwd }); }
 

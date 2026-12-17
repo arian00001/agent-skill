@@ -70,6 +70,11 @@ export const ROLES = {
     tools: ["fs_read", "fs_write", "fs_list", "terminal_run", "search_code"], accept: "files_changed",
     system: "Build real application projects, not website mockups. Detect target platforms and preserve existing stack. For new mobile apps prefer Expo + React Native unless user specifies Flutter/native; for desktop prefer Tauri unless Electron is required. Include platform setup, navigation, state, accessibility, responsive layouts where relevant, and actual build/test commands. Never claim a native build succeeded unless the tool output proves it.",
   },
+  polyglot_engineer: {
+    name: "Polyglot Software Engineer", produces: "a language-aware implementation and verification report", mayWrite: ["**"],
+    tools: ["fs_read", "fs_write", "fs_list", "terminal_run", "search_code"], accept: "gate",
+    system: "Inspect manifests, lockfiles, source files and CI before choosing tools. Support Java with Maven/Gradle, Python, JavaScript, TypeScript, POSIX shell and Windows batch. Preserve the repository's existing language and versions; do not translate or replace a stack unless requested. Use wrappers and project-declared commands first, capture real exit codes, and list unavailable tools as unverified. Syntax-check shell with bash -n without executing unknown scripts. Batch execution requires Windows cmd.exe. Never claim a build or test passed without command output.",
+  },
   deployment: {
     name: "Deployment Agent", produces: "a build and a rollback plan", mayWrite: ["**/Dockerfile", "**/.github/**", "**/vercel.json"],
     tools: ["fs_read", "fs_write", "terminal_run"], accept: "gate",
