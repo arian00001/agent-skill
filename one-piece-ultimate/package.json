@@ -1,0 +1,17 @@
+{
+  "name": "one-piece-ultimate",
+  "version": "2.5.0",
+  "description": "Autonomous AI engineering platform with bounded self-repair, platform-aware app development, responsive QA and approval-gated publishing.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test --test-force-exit",
+    "verify": "node tests/verify-all.mjs",
+    "cli": "node cli.mjs",
+    "dashboard": "node cli.mjs dashboard"
+  },
+  "dependencies": {},
+  "license": "MIT"
+}

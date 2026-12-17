@@ -1,0 +1,15 @@
+{
+  "id": "award-web-design",
+  "name": "Award-Level Web Design Intelligence",
+  "version": "1.0.0",
+  "description": "Creates a project-specific visual direction, design rationale, reference research plan, UI system and quality gates to prevent generic repetitive AI website output.",
+  "capabilities": ["design.art-direction", "design.system", "design.reference-research", "design.3d", "design.quality-gates"],
+  "required_tools": [],
+  "depends_on": [],
+  "chainable": [],
+  "permissions": ["read"],
+  "inputs": {"request": "string", "brand": "string", "audience": "string", "recent_directions": "array"},
+  "outputs": {"direction": "object", "alternatives": "array", "references": "array", "quality_gates": "array"},
+  "entrypoint": "index.mjs",
+  "tests": "test.mjs"
+}

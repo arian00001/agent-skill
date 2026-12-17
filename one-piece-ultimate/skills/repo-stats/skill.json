@@ -1,0 +1,15 @@
+{
+  "id": "repo-stats",
+  "name": "Repository statistics",
+  "version": "1.0.0",
+  "description": "Counts files, lines and extensions inside the sandbox workspace and returns a summary. Used by the dashboard and by any agent that needs a size check before a refactor.",
+  "capabilities": ["fs.list", "compute.stats"],
+  "required_tools": ["fs_list"],
+  "depends_on": [],
+  "chainable": [],
+  "permissions": ["read"],
+  "inputs": { "dir": "string", "depth": "number" },
+  "outputs": { "files": "number", "lines": "number", "byExtension": "object" },
+  "entrypoint": "index.mjs",
+  "tests": "test.mjs"
+}
